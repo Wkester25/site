@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>James Kester – ECE ePortfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #141a30;
+      --card: #1b2340;
+      --accent: #5cc9ff;
+      --accent-soft: rgba(92, 201, 255, 0.12);
+      --text-main: #f3f5ff;
+      --text-muted: #b4b8d6;
+      --border-subtle: #28304f;
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1b2650 0, #050712 50%, #020308 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 7, 20, 0.96),
+        rgba(5, 7, 20, 0.82)
+      );
+      border-bottom: 1px solid rgba(92, 201, 255, 0.15);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .nav-brand span.logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #5cc9ff);
+      box-shadow: 0 0 14px rgba(92, 201, 255, 0.95);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.18s ease-out;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      border-color: rgba(92, 201, 255, 0.25);
+      background: rgba(17, 25, 52, 0.9);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 201, 255, 0.75);
+      background: radial-gradient(circle at top left, #5cc9ff, #3b7cff);
+      color: #020308;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(92, 201, 255, 0.6);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2.3fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.1rem 2rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 10% 0, rgba(92, 201, 255, 0.18), transparent 60%),
+                  linear-gradient(135deg, rgba(16, 23, 56, 0.96), rgba(6, 8, 26, 0.98));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      margin-bottom: 1rem;
+      max-width: 32rem;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.4rem 1.4rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-list li::before {
+      content: "▹";
+      margin-right: 0.4rem;
+      color: var(--accent);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #5cc9ff, #3b7cff);
+      color: #010308;
+      border-color: rgba(92, 201, 255, 0.8);
+      box-shadow: 0 0 18px rgba(92, 201, 255, 0.6);
+    }
+
+    .btn-ghost {
+      background: rgba(10, 14, 32, 0.9);
+      color: var(--text-muted);
+      border-color: rgba(92, 201, 255, 0.35);
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top right, rgba(92, 201, 255, 0.08), transparent 65%),
+                  linear-gradient(145deg, #070a18, #141b34);
+      border: 1px solid var(--border-subtle);
+      padding: 1.4rem 1.3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .pill {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 201, 255, 0.45);
+      background: rgba(5, 10, 32, 0.9);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .hero-card-accent {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(92, 201, 255, 0.22), transparent 70%);
+      right: -80px;
+      bottom: -110px;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .section-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, rgba(92, 201, 255, 0.12), transparent 60%),
+                  linear-gradient(150deg, #090d1e, #080a16);
+      border: 1px solid var(--border-subtle);
+      padding: 1.7rem 1.7rem 1.9rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .section-body p {
+      margin-bottom: 0.85rem;
+      color: #d8dcff;
+      font-size: 0.96rem;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card-subtle {
+      background: linear-gradient(145deg, #0a0e22, #10152b);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1.1rem 1.2rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card-subtle h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .timeline {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.25rem;
+      color: #e2e6ff;
+    }
+
+    .timeline-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .timeline-item ul {
+      padding-left: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-item li {
+      margin-bottom: 0.25rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 1.6rem;
+    }
+
+    .project-card {
+      background: linear-gradient(150deg, #0a0f24, #111a34);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem 1.3rem 1.3rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .project-tagline {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #d3d7ff;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .skills-list span {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(92, 201, 255, 0.4);
+      background: rgba(9, 13, 32, 0.85);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .resume-embed {
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem 1.3rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 201, 255, 0.35);
+      background: rgba(6, 10, 30, 0.95);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #5cc9ff, #3b7cff);
+      box-shadow: 0 0 10px rgba(92, 201, 255, 0.8);
+    }
+
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(92, 201, 255, 0.7);
+      background: linear-gradient(135deg, #050714, #111a34);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .download-link span.icon {
+      font-size: 1rem;
+    }
+
+    .note-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 1px solid rgba(92, 201, 255, 0.18);
+      padding-top: 1rem;
+      margin-top: -0.5rem;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .two-column,
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding: 1.6rem 1.2rem;
+      }
+
+      .nav {
+        padding-inline: 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      main {
+        padding-inline: 1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section-card {
+        padding: 1.4rem 1.25rem 1.5rem;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <div class="nav">
+      <div class="nav-brand">
+        <span class="logo-dot"></span>
+        <span>James Kester · ECE</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#career-goals">Career Goals</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+      </nav>
+      <a href="#projects" class="nav-cta">View Projects</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="hero-kicker">Georgia Tech · Electrical Engineering</div>
+        <h1>
+          James Whitaker <span>Kester</span>
+        </h1>
+        <p class="hero-subtitle">
+          First-year ECE student at Georgia Tech exploring research, embedded systems,
+          and hands-on electro-optical hardware through coursework, labs, and personal projects.
+        </p>
+
+        <ul class="hero-list">
+          <li>ECE student at Georgia Tech</li>
+          <li>Research &amp; lab experience at GTRI</li>
+          <li>Hands-on engineering &amp; fabrication</li>
+          <li>Technical communication &amp; reflection</li>
+        </ul>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn-primary">Explore Projects</a>
+          <a href="#about" class="btn-ghost">About Me</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-tag">Portfolio Overview</div>
+        <h2>What you’ll find here</h2>
+        <p style="font-size:0.9rem;color:#cfd3ff;">
+          This ePortfolio showcases my background, projects, and long-term career goals as
+          I build a path toward advanced research and engineering leadership.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">About &amp; Bio</span>
+          <span class="pill">ECE-Focused Resume</span>
+          <span class="pill">Discovery Project</span>
+          <span class="pill">Technical Projects</span>
+          <span class="pill">Career Roadmap</span>
+        </div>
+        <div class="hero-card-accent"></div>
+      </aside>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="section-card">
+      <div class="section-header">
+        <h2>About Me</h2>
+        <span class="section-label">Background &amp; Motivation</span>
+      </div>
+      <div class="section-body two-column">
+        <div>
+          <p>
+            My name is <strong>James Whitaker Kester</strong>, and I’m a first-year student in the
+            <strong>School of Electrical and Computer Engineering at Georgia Tech</strong>,
+            originally from <strong>Brookhaven, Georgia</strong>. I’m especially interested in
+            research-driven, hands-on engineering—whether that’s restoring classic automotive
+            technology, designing embedded systems, or working with electro-optical hardware.
+          </p>
+          <p>
+            Before starting at Georgia Tech, I completed internships at the
+            <strong>Georgia Tech Research Institute (GTRI)</strong> in the Electro-Optical Systems Lab,
+            where I worked with Mr. Robert Moreland on projects that combined practical engineering with
+            real-world constraints. Those experiences, along with personal projects like restoring a
+            <strong>1952 Ford pickup</strong>, taught me how much I enjoy solving complex problems with a
+            mix of creativity, experimentation, and careful attention to detail.
+          </p>
+          <p>
+            At Georgia Tech, I’m exploring opportunities in
+            <strong>research labs, co-ops, and maker communities</strong> such as the
+            <strong>Invention Studio</strong>, while building a strong foundation through core ECE, physics,
+            chemistry, and math courses. Long term, I plan to work in advanced research or development roles
+            where I can prototype, test, and refine new technologies that bridge the gap between theory and
+            practical impact.
+          </p>
+          <p>
+            This website is designed as a <strong>professional portfolio and networking tool</strong>.
+            It gives visitors a clear view of my background, the technical problems I’ve worked on, and the
+            direction I’m heading. Whether you’re a recruiter, professor, or fellow student, I hope this
+            ePortfolio gives you a strong sense of how I approach engineering, learning, and collaboration.
+          </p>
+        </div>
+        <aside class="card-subtle">
+          <h3>What this site is for</h3>
+          <p>
+            Think of this ePortfolio as a living snapshot of my work and goals. As I take more ECE courses,
+            join projects, and build new systems, I’ll keep updating this space with:
+          </p>
+          <ul style="padding-left:1.1rem;">
+            <li>New technical projects and build logs</li>
+            <li>Updated resumes and experience summaries</li>
+            <li>Refined career goals and reflections</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Career Goals -->
+    <section id="career-goals" class="section-card">
+      <div class="section-header">
+        <h2>Career Goals</h2>
+        <span class="section-label">Roadmap &amp; Timeline</span>
+      </div>
+      <div class="section-body two-column">
+        <div>
+          <p>
+            I think about my career as a multi-step roadmap rather than a single destination. My interests
+            in research, hardware design, and hands-on experimentation all point toward a path where I can
+            design, build, and test real systems—not just study them on paper.
+          </p>
+          <p>
+            <strong>Long-term,</strong> I aim to work as a <strong>research engineer</strong> in an electro-optical,
+            embedded-systems, or power-electronics setting, ideally in a lab or R&amp;D group where I can
+            prototype hardware, analyze performance, and iterate on designs. I’m also interested in eventually
+            taking on <strong>technical leadership</strong> roles that combine engineering depth with mentorship,
+            project direction, and possibly further study (such as a research-focused master’s degree).
+          </p>
+          <p>
+            Throughout this process, I’ll use this ePortfolio to track my progress, update my projects, and
+            refine my goals as I gain more experience.
+          </p>
+        </div>
+        <aside class="card-subtle">
+          <h3>Timeline</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Years 1–2 · Foundations</h3>
+              <p>
+                Building a strong base in core ECE topics and getting involved in hands-on communities.
+              </p>
+              <ul>
+                <li>Complete core ECE, physics, chemistry, and math with a strong GPA.</li>
+                <li>Stay active in maker spaces such as the Invention Studio.</li>
+                <li>Explore research and co-op opportunities, especially with hardware-focused labs.</li>
+                <li>Develop technical communication skills through writing-intensive projects.</li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <h3>Years 2–3 · Specialization</h3>
+              <p>
+                Narrowing my focus and gaining deeper, project-based experience.
+              </p>
+              <ul>
+                <li>Choose threads and electives aligned with embedded systems, electronics, or electro-optics.</li>
+                <li>Complete at least one co-op or extended research position.</li>
+                <li>
+                  Present work in a formal setting—lab showcase, conference poster, or internal review.
+                </li>
+              </ul>
+            </div>
+            <div class="timeline-item">
+              <h3>Years 3–5 · Transition</h3>
+              <p>
+                Preparing for graduate school or R&amp;D roles while finishing advanced coursework.
+              </p>
+              <ul>
+                <li>Complete advanced ECE coursework and capstone projects in my interest areas.</li>
+                <li>
+                  Apply to research roles, R&amp;D positions, or graduate programs that fit my long-term goals.
+                </li>
+                <li>
+                  Continue building a network of mentors, faculty, and peers in research and hardware design.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section-card">
+      <div class="section-header">
+        <h2>Projects</h2>
+        <span class="section-label">Discovery Project &amp; Technical Work</span>
+      </div>
+      <div class="section-body projects-grid">
+        <!-- Discovery Project -->
+        <article class="project-card">
+          <h3>[Discovery Project Title]</h3>
+          <div class="project-tagline">ECE 1100 · Individual Discovery Project</div>
+
+          <div class="project-section-title">Overview</div>
+          <p>
+
+          </p>
+
+          <div class="project-section-title">Problem &amp; Motivation</div>
+          <p>
+
+          </p>
+
+          <div class="project-section-title">Approach &amp; Methods</div>
+          <p>
+
+          </p>
+
+          <div class="project-section-title">Results &amp; Impact</div>
+          <p>
+
+          </p>
+
+          <div class="project-section-title">Skills &amp; Tools</div>
+          <div class="skills-list">
+            <span>Circuit design &amp; prototyping</span>
+            <span>Measurement &amp; testing</span>
+            <span>Technical documentation</span>
+            <span>Industrial Computational Hardware</span>
+          </div>
+        </article>
+
+        <!-- Additional project / highlights -->
+        <div class="project-card">
+          <h3>Additional Technical Work</h3>
+          <p style="margin-bottom:0.6rem;">
+            Outside of ECE 1100, I’ve worked on technical projects that reinforce my interest in hands-on
+            engineering and research environments.
+          </p>
+
+          <div class="project-section-title">1952 Ford Pickup Restoration (Technical Focus)</div>
+          <p>
+            I have been restoring a 1952 Ford pickup, focusing on both mechanical systems and upgrades that
+            connect to modern technology—such as improved braking, steering, and potential electronic
+            instrumentation. This project has been a long-term learning experience in troubleshooting, design
+            tradeoffs, and working within physical constraints.
+          </p>
+
+          <div class="project-section-title">GTRI Electro-Optical Systems Lab</div>
+          <p>
+            Through internships at GTRI’s Electro-Optical Systems Lab, I’ve gained exposure to real-world
+            engineering workflows, safety practices, and experimental setups. Working with mentors such as
+            Mr. Robert Moreland has helped me understand how research projects move from ideas to buildable
+            systems and testable prototypes.
+          </p>
+
+          <p style="margin-top:0.6rem;">
+            As I complete more ECE courses and projects, I’ll continue adding detailed write-ups, diagrams,
+            and results here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+      <!-- Resume -->
+      <section id="resume" class="section-card">
+          <div class="section-header">
+              <h2>Resume</h2>
+              <span class="section-label">Download &amp; View</span>
+          </div>
+
+          <div class="section-body">
+              <p>
+                  Below is my current one-page resume, formatted for ECE career opportunities.
+                  You can view it directly here or download a PDF version using the button below.
+              </p>
+
+              <!-- Full-width PDF viewer -->
+              <div
+                      style="
+        margin-top: 1.1rem;
+        width: 100%;
+        height: 650px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(92, 201, 255, 0.35);
+        background: #050712;
+      "
+              >
+                  <iframe
+                          src="resume.pdf"
+                          title="James Kester Resume PDF"
+                          style="width: 100%; height: 100%; border: none;"
+                  >
+                      Your browser does not support embedded PDFs. You can
+                      <a href="resume.pdf" target="_blank" rel="noopener noreferrer">download the resume here</a>.
+                  </iframe>
+              </div>
+
+              <!-- Centered Download Button -->
+              <div style="margin-top: 1.2rem; display: flex; justify-content: center; width: 100%;">
+                  <a
+                          class="download-link"
+                          href="resume.pdf"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style="font-size: 0.9rem;"
+                  >
+                      <span class="icon">⬇</span>
+                      <span>Download Resume (PDF)</span>
+                  </a>
+              </div>
+
+
+          </div>
+      </section>
+
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> · James Whitaker Kester</div>
+    <div>
+      Built as part of ECE 1100 · Georgia Tech
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
